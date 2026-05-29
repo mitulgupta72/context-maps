@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+body {
+  @apply bg-[#0a0a0c] text-white antialiased overflow-hidden;
+}
+
+.react-flow__node {
+  @apply cursor-pointer;
+}
+
+.react-flow__edge-path {
+  @apply stroke-white/20 stroke-[2];
+}
+
+.react-flow__controls {
+  @apply !bg-black/40 !backdrop-blur-md !border-white/10 !rounded-xl !overflow-hidden !m-4;
+}
+
+.react-flow__controls-button {
+  @apply !border-white/5 !bg-transparent hover:!bg-white/5 !fill-white;
+}
+
+/* Markdown Spacing & Structure */
+.prose {
+  @apply text-white/90;
+}
+
+.prose p {
+  @apply mb-8 leading-relaxed text-lg;
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  @apply text-white mt-12 mb-6 font-bold;
+}
+
+.prose p:last-child {
+  @apply mb-0;
+}
+
+.prose ul, .prose ol {
+  @apply my-8 space-y-4 ml-6;
+}
+
+.prose li {
+  @apply pl-2 leading-relaxed;
+}
+
+.prose strong {
+  @apply text-blue-400 font-bold;
+}
+
+.prose blockquote {
+  @apply border-l-4 border-blue-500/30 pl-6 italic opacity-80 my-8 bg-white/5 py-4 pr-4 rounded-r-lg;
+}
+
